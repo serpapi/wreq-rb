@@ -54,6 +54,12 @@ class RequestTest < Minitest::Test
     assert_equal 200, resp.status
   end
 
+  def test_options_request
+    resp = Wreq.options("https://httpbun.com/any")
+    assert_equal 200, resp.status
+    assert_equal "OPTIONS", resp.json["method"]
+  end
+
   def test_put_request
     resp = Wreq.put("https://httpbun.com/put",
       body: "test body")
