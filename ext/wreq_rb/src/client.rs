@@ -979,6 +979,11 @@ fn wreq_head(args: &[Value]) -> Result<Response, magnus::Error> {
     client.execute_method("HEAD", args)
 }
 
+fn wreq_options(args: &[Value]) -> Result<Response, magnus::Error> {
+    let client = Client::rb_new(&[])?;
+    client.execute_method("OPTIONS", args)
+}
+
 // --------------------------------------------------------------------------
 // Hash helpers
 // --------------------------------------------------------------------------
@@ -1134,6 +1139,7 @@ pub fn init(_ruby: &magnus::Ruby, module: &magnus::RModule) -> Result<(), magnus
     module.define_module_function("patch", function!(wreq_patch, -1))?;
     module.define_module_function("delete", function!(wreq_delete, -1))?;
     module.define_module_function("head", function!(wreq_head, -1))?;
+    module.define_module_function("options", function!(wreq_options, -1))?;
 
     Ok(())
 }
